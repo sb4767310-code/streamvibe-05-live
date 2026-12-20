@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamVibe '05 — Broadcast Yourself</title>
+  <style>
+    :root {
+      --bg: #d9dee6;
+      --paper: #ffffff;
+      --bar: #eef1f5;
+      --border: #a5b0be;
+      --accent: #1d5bd6;
+      --accent-dark: #10327a;
+      --gold: #ff9d00;
+      --link: #0033cc;
+      --text: #1c1c1c;
+      --muted: #5c636d;
+    }
+
+    body.classic-blue {
+      --accent: #2c5aa0;
+      --accent-dark: #1b3b6b;
+      --link: #1b3b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #cfd6e0 0%, #e7ebf0 240px, #dfe4ec 100%);
+      color: var(--text);
+      font-family: Tahoma, Arial, Helvetica, sans-serif;
+      font-size: 13px;
+    }
+
+    .yt05-wrap {
+      max-width: 940px;
+      margin: 8px auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .yt05-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      border-bottom: 1px solid #dde2e8;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+
+    .yt05-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+    }
+
+    .yt05-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sv-logo-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      background: linear-gradient(180deg, #0c1220 0%, #1b2845 100%);
+      color: #fff;
+      padding: 4px 10px 4px 5px;
+      border-radius: 18px;
+      border: 1px solid #4a78c2;
+      box-shadow: 0 0 10px rgba(32, 128, 255, 0.35);
+    }
+
+    .sv-logo-svg {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+    }
+
+    .sv-logo-text {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.4px;
+      color: #fff;
+    }
+
+    .sv-logo-yr {
+      background: linear-gradient(180deg, #ffbe2e 0%, #ff7b00 100%);
+      color: #111;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .yt05-tagline {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .db-badge {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border: 1px solid #2e7d32;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border-radius: 2px;
+    }
+
+    .db-badge.offline {
+      border-color: #b26a00;
+      background: #fff8e1;
+      color: #8a5300;
+    }
+
+    .yt05-search {
+      display: flex;
+      gap: 4px;
+      flex: 1 1 250px;
+      max-width: 410px;
+    }
+
+    .yt05-search input {
+      flex: 1;
+      padding: 5px 7px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .btn {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e9ef 100%);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #2b74ff 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border: 1px solid var(--accent-dark);
+      font-weight: bold;
+    }
+
+    .yt05-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bar);
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      margin-bottom: 10px;
+    }
+
+    .yt05-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .tab-btn {
+      background: var(--bar);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--link);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent-dark);
+    }
+
+    .yt05-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .yt05-grid { grid-template-columns: 1fr; }
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-bottom: 10px;
+    }
+
+    .box-head {
+      background: linear-gradient(180deg, #f7f9fb 0%, #e4e9f0 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 8px;
+      font-weight: bold;
+      color: var(--accent-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .box-body { padding: 8px; }
+
+    .video-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .v-card {
+      border: 1px solid #cbd2dc;
+      padding: 6px;
+      background: #f9fbfe;
+    }
+
+    .v-thumb {
+      width: 100%;
+      height: 118px;
+      background: radial-gradient(circle at center, #1f3d7a 0%, #0b101b 75%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      border: 1px solid #7f8792;
+      margin-bottom: 5px;
+      text-align: center;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .v-thumb-svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .v-title {
+      font-weight: bold;
+      color: var(--link);
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+
+    .v-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 12px;
+      margin: 6px 0 3px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .hidden { display: none; }
+
+    .sound-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .yt05-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="svRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffd54f" />
+        <stop offset="45%" stop-color="#ff8f00" />
+        <stop offset="75%" stop-color="#00b0ff" />
+        <stop offset="100%" stop-color="#1565c0" />
+      </linearGradient>
+      <linearGradient id="svBtnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffb300" />
+        <stop offset="48%" stop-color="#ff6f00" />
+        <stop offset="52%" stop-color="#1565c0" />
+        <stop offset="100%" stop-color="#0d47a1" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="yt05-wrap">
+    <div class="yt05-topbar">
+      <span><strong>StreamVibe</strong> Classic Archive • Est. '05</span>
+      <span id="liveLinkText">https://sb4767310-code.github.io/streamvibe-05-live/</span>
+    </div>
+
+    <header class="yt05-header">
+      <div class="yt05-brand">
+        <a class="sv-logo-box" href="#top" aria-label="StreamVibe Home">
+          <svg class="sv-logo-svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="url(#svRingGrad)" stroke-width="7" />
+            <rect x="20" y="29" width="60" height="42" rx="13" fill="url(#svBtnGrad)" stroke="#ffffff" stroke-width="2.5" />
+            <polygon points="43,38 43,62 64,50" fill="#ffffff" />
+          </svg>
+          <span class="sv-logo-text">StreamVibe</span>
+          <span class="sv-logo-yr">'05</span>
+        </a>
+        <span class="yt05-tagline">Broadcast Yourself</span>
+        <span class="db-badge offline" id="dbStatus">DB: Local Fallback</span>
+      </div>
+      <div class="yt05-search">
+        <input id="searchInput" type="text" placeholder="Search retro videos, posts..." />
+        <button class="btn btn-red" id="searchBtn">Search</button>
+      </div>
+    </header>
+
+    <div class="yt05-toolbar">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <select id="themeSelect" aria-label="Theme">
+          <option value="yt05">Glow Orb '05</option>
+          <option value="classic-blue">Classic Blue</option>
+        </select>
+        <button class="btn" id="sfxBtn">Dial SFX</button>
+        <button class="btn" id="exportBtn">Export JSON</button>
+      </div>
+      <div class="v-meta">Retro Video &amp; Community Edition</div>
+    </div>
+
+    <nav class="yt05-tabs" id="tabBar">
+      <button class="tab-btn active" data-tab="feed">Feed &amp; Videos</button>
+      <button class="tab-btn" data-tab="friends">Friends</button>
+      <button class="tab-btn" data-tab="inbox">Inbox</button>
+      <button class="tab-btn" data-tab="notifications">Notifications</button>
+      <button class="tab-btn" data-tab="profile">Profile</button>
+      <button class="tab-btn" data-tab="soundboard">Soundboard</button>
+    </nav>
+
+    <div class="yt05-grid">
+      <main>
+        <section id="tab-feed" class="tab-panel">
+          <div class="box">
+            <div class="box-head">
+              <span>Featured &amp; Recent Videos</span>
+              <span class="v-meta" id="videoCount">0 items</span>
+            </div>
+            <div class="box-body">
+              <div class="video-list" id="videoList"></div>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="box-head">Share Video / Retro Post</div>
+            <div class="box-body">
+              <label for="postTitle">Title</label>
+              <input id="postTitle" type="text" placeholder="e.g., Classic Acoustic Flute" />
+              <label for="postUrl">Direct MP4 / Embed URL (optional)</label>
+              <input id="postUrl" type="text" placeholder="https://..." />
+              <label for="postWall">Wall Note</label>
+              <textarea id="postWall" rows="3" placeholder="Write something for the wall..."></textarea>
+              <div style="margin-top:8px;">
+                <button class="btn btn-red" id="publishBtn">Publish Post</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-friends" class="tab-panel hidden">
+          <div class="box">
+            <div class="box-head">Friends (2)</div>
+            <div class="box-body">
+              <p><b>Retro_DJ</b> — Online • Sharing acoustic clips</p>
+              <p><b>Kolkata_05</b> — Idle • Watching classic uploads</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-inbox" class="tab-panel hidden">
+          <div class="box">
+            <div class="box-head">Inbox</div>
+            <div class="box-body">No new messages yet.</div>
+          </div>
+        </section>
+
+        <section id="tab-notifications" class="tab-panel hidden">
+          <div class="box">
+            <div class="box-head">Notifications</div>
+            <div class="box-body">Welcome to StreamVibe '05!</div>
+          </div>
+        </section>
+
+        <section id="tab-profile" class="tab-panel hidden">
+          <div class="box">
+            <div class="box-head">Edit Profile</div>
+            <div class="box-body">
+              <label for="editName">Display Name</label>
+              <input id="editName" type="text" />
+              <label for="editBio">Bio</label>
+              <textarea id="editBio" rows="3"></textarea>
+              <div style="margin-top:8px;">
+                <button class="btn btn-red" id="saveProfileBtn">Save Profile</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-soundboard" class="tab-panel hidden">
+          <div class="box">
+            <div class="box-head">Retro Soundboard</div>
+            <div class="box-body sound-grid">
+              <button class="btn" data-tone="440">Beep A</button>
+              <button class="btn" data-tone="587">Chime D</button>
+              <button class="btn" data-tone="660">Click E</button>
+              <button class="btn" data-tone="880">Alert High</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <div class="box">
+          <div class="box-head">
+            <span>My Profile</span>
+            <span class="db-badge" id="favCount">0 Fav</span>
+          </div>
+          <div class="box-body">
+            <label for="displayName">Display Name</label>
+            <input id="displayName" type="text" value="Guest_05" />
+            <label for="moodStatus">Mood Status</label>
+            <select id="moodStatus">
+              <option>Listening to classic tracks</option>
+              <option>Editing short clips</option>
+              <option>Exploring archives</option>
+            </select>
+            <label for="bioText">Bio</label>
+            <textarea id="bioText" rows="2">Retro StreamVibe user</textarea>
+            <p class="v-meta" id="statusLine">Status: Listening to classic tracks</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">Quick Stats</div>
+          <div class="box-body">
+            <div>Posts: <b id="statPosts">0</b></div>
+            <div>Friends: <b>2</b></div>
+            <div>Messages: <b>0</b></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="yt05-footer">
+      <svg style="width:20px;height:20px;" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="url(#svRingGrad)" stroke-width="8" />
+        <polygon points="40,34 40,66 68,50" fill="url(#svBtnGrad)" />
+      </svg>
+      <span>StreamVibe '05 • GitHub Pages Retro Edition • Firebase + Local Sync</span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const STORAGE_KEY = "streamvibe_05_state_v1";
+    const DB_PATH = "streamvibe_05/room_main";
+    const FIREBASE_DB_URL = "https://vidpulse-ffd33-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    const firebaseConfig = {
+      databaseURL: FIREBASE_DB_URL
+    };
+
+    const defaultState = {
+      profile: { name: "Guest_05", mood: "Listening to classic tracks", bio: "Retro StreamVibe user" },
+      posts: [
+        { title: "2005 Garage Cam Test", url: "", wall: "First upload test on retro layout.", views: "1.2K views" },
+        { title: "Morning Flute Session", url: "", wall: "Acoustic melody archive.", views: "840 views" }
+      ],
+      favs: 0,
+      theme: "yt05"
+    };
+
+    let state = loadLocal();
+    let dbRef = null;
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function setDbBadge(live) {
+      const el = document.getElementById("dbStatus");
+      el.textContent = live ? "DB: Live ✓" : "DB: Local Fallback";
+      el.classList.toggle("offline", !live);
+    }
+
+    function saveState(filter = "") {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render(filter);
+      if (dbRef) {
+        set(dbRef, state)
+          .then(() => setDbBadge(true))
+          .catch(() => setDbBadge(false));
+      }
+    }
+
+    function playTone(freq = 520, duration = 0.12) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, duration * 1000);
+      } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function render(filter = "") {
+      document.body.classList.toggle("classic-blue", state.theme === "classic-blue");
+      document.getElementById("themeSelect").value = state.theme;
+
+      const activeTag = document.activeElement?.id;
+      if (activeTag !== "displayName") document.getElementById("displayName").value = state.profile.name || "";
+      if (activeTag !== "editName") document.getElementById("editName").value = state.profile.name || "";
+      document.getElementById("moodStatus").value = state.profile.mood || "Listening to classic tracks";
+      if (activeTag !== "bioText") document.getElementById("bioText").value = state.profile.bio || "";
+      if (activeTag !== "editBio") document.getElementById("editBio").value = state.profile.bio || "";
+      document.getElementById("statusLine").textContent = "Status: " + (state.profile.mood || "");
+
+      const posts = Array.isArray(state.posts) ? state.posts : [];
+      document.getElementById("statPosts").textContent = posts.length;
+      document.getElementById("favCount").textContent = (state.favs || 0) + " Fav";
+
+      const q = filter.trim().toLowerCase();
+      const filtered = posts.filter(p =>
+        !q || (p.title || "").toLowerCase().includes(q) || (p.wall || "").toLowerCase().includes(q)
+      );
+
+      document.getElementById("videoCount").textContent = filtered.length + " items";
+      const list = document.getElementById("videoList");
+      list.innerHTML = filtered.map((p, i) => `
+        <div class="v-card">
+          <div class="v-thumb">
+            <svg class="v-thumb-svg" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="url(#svRingGrad)" stroke-width="7" />
+              <rect x="20" y="29" width="60" height="42" rx="13" fill="url(#svBtnGrad)" stroke="#ffffff" stroke-width="2.5" />
+              <polygon points="43,38 43,62 64,50" fill="#ffffff" />
+            </svg>
+            <span>${p.url ? "LINK READY" : "ARCHIVE #" + (i + 1)}</span>
+          </div>
+          <div class="v-title">${escapeHtml(p.title || "Untitled")}</div>
+          <div class="v-meta">${escapeHtml(p.wall || "")}</div>
+          <div class="v-meta">${escapeHtml(p.views || "Just now")}</div>
+        </div>
+      `).join("") || "<p>No matching videos.</p>";
+    }
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      dbRef = ref(db, DB_PATH);
+      onValue(dbRef, (snap) => {
+        setDbBadge(true);
+        if (snap.exists()) {
+          state = { ...defaultState, ...snap.val() };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          render(document.getElementById("searchInput").value);
+        }
+      }, () => setDbBadge(false));
+    } catch {
+      setDbBadge(false);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById("tab-" + target).classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("publishBtn").addEventListener("click", () => {
+      const title = document.getElementById("postTitle").value.trim();
+      const url = document.getElementById("postUrl").value.trim();
+      const wall = document.getElementById("postWall").value.trim();
+      if (!title && !wall) return;
+      state.posts = Array.isArray(state.posts) ? state.posts : [];
+      state.posts.unshift({ title: title || "Untitled Post", url, wall, views: "1 view" });
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postUrl").value = "";
+      document.getElementById("postWall").value = "";
+      playTone(660);
+      saveState(document.getElementById("searchInput").value);
+    });
+
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      state.profile.name = document.getElementById("editName").value.trim() || "Guest_05";
+      state.profile.bio = document.getElementById("editBio").value;
+      saveState(document.getElementById("searchInput").value);
+    });
+
+    document.getElementById("displayName").addEventListener("input", e => {
+      state.profile.name = e.target.value;
+      saveState(document.getElementById("searchInput").value);
+    });
+
+    document.getElementById("moodStatus").addEventListener("change", e => {
+      state.profile.mood = e.target.value;
+      saveState(document.getElementById("searchInput").value);
+    });
+
+    document.getElementById("bioText").addEventListener("input", e => {
+      state.profile.bio = e.target.value;
+      saveState(document.getElementById("searchInput").value);
+    });
+
+    document.getElementById("themeSelect").addEventListener("change", e => {
+      state.theme = e.target.value;
+      saveState(document.getElementById("searchInput").value);
+    });
+
+    document.getElementById("sfxBtn").addEventListener("click", () => playTone(740, 0.16));
+    document.querySelectorAll("[data-tone]").forEach(b => b.addEventListener("click", () => playTone(Number(b.dataset.tone))));
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "streamvibe-05-backup.json";
+      a.click();
+    });
+
+    document.getElementById("searchBtn").addEventListener("click", () => render(document.getElementById("searchInput").value));
+    document.getElementById("searchInput").addEventListener("input", e => render(e.target.value));
+
+    render();
+  </script>
+</body>
+</html>
